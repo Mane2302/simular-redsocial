@@ -5,8 +5,7 @@
  *
  * AppShell la monta UNA sola vez, fuera de la interfaz de pantalla (que va en
  * print:hidden), así que se puede imprimir desde cualquier pestaña.
- * Es autosuficiente: lee el store y calcula fecha, puntaje, nivel y la MISMA
- * selección de cambios de la Actividad 6 que se ve en pantalla.
+ * Es autosuficiente: lee el store y calcula fecha, puntaje y nivel.
  * Oculta en pantalla (hidden) y visible solo al imprimir (print:block).
  * Documento limpio, sin menús, botones ni íconos: los estilos en puntos (pt)
  * están en app/print.css bajo las clases "ri-*".
@@ -20,7 +19,7 @@ import {
   ELEMENTOS_ACTIVIDAD_4,
   nombreElemento,
 } from "@/lib/settings-data";
-import { fechaHoy, seleccionarCambiosA6 } from "./datos-reporte";
+import { fechaHoy } from "./datos-reporte";
 
 /** Respuesta del alumno o renglones en blanco para escribir a mano. */
 function Respuesta({ texto, renglones = 2 }: { texto: string | undefined; renglones?: number }) {
@@ -38,9 +37,6 @@ export function ReporteImpresion() {
   const { estado, puntaje, nivel } = useSimulador();
   const { alumno, actividad4, actividad6 } = estado;
   const fecha = fechaHoy();
-  const { cambios } = seleccionarCambiosA6(estado);
-  // Siempre 3 espacios para cambios: si faltan, quedan renglones en blanco.
-  const espacios = [0, 1, 2].map((i) => cambios[i] ?? null);
 
   return (
     <article className="reporte-impreso hidden print:block">
@@ -104,31 +100,6 @@ export function ReporteImpresion() {
 
       <section className="ri-seccion">
         <h2 className="ri-h2">Actividad 6 · ¡Configura como un experto!</h2>
-
-        <h3 className="ri-h3">Mis 3 cambios más importantes</h3>
-        <ol className="ri-cambios">
-          {espacios.map((c, i) => (
-            <li key={c?.id ?? `vacio-${i}`} className="ri-bloque">
-              {c ? (
-                <>
-                  <p className="ri-cambio-nombre">
-                    {i + 1}. {nombreElemento(c.id)} <span className="ri-puntos">(+{c.ganados} puntos)</span>
-                  </p>
-                  <p className="ri-antes-ahora">
-                    Antes: {describirValor(c.id, AJUSTES_INICIALES)} → Ahora: {describirValor(c.id, estado.ajustes)}
-                  </p>
-                  <p className="ri-etiqueta">¿Por qué es importante este cambio?</p>
-                  <Respuesta texto={actividad6.justificaciones[c.id]} />
-                </>
-              ) : (
-                <>
-                  <p className="ri-cambio-nombre">Cambio {i + 1}:</p>
-                  <Respuesta texto="" renglones={2} />
-                </>
-              )}
-            </li>
-          ))}
-        </ol>
 
         <div className="ri-bloque">
           <h3 className="ri-h3">1. ¿Qué configuración fue más fácil de encontrar y cuál más difícil?</h3>

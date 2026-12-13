@@ -17,7 +17,7 @@ import { Icon } from "@/components/ui/Icon";
 import { ICONO_NIVEL } from "@/components/ui/iconos-app";
 import { useSimulador } from "@/lib/store";
 import type { Nivel } from "@/lib/types";
-import { calcularAvance, fechaHoy, seleccionarCambiosA6 } from "./datos-reporte";
+import { calcularAvance, fechaHoy } from "./datos-reporte";
 import { DialogoConfirmar } from "./DialogoConfirmar";
 import { SeccionActividad4 } from "./SeccionActividad4";
 import { SeccionActividad6 } from "./SeccionActividad6";
@@ -48,8 +48,7 @@ export function ReporteView() {
   const sinImpresionRef = useRef<HTMLDivElement>(null);
 
   const fecha = fechaHoy();
-  const seleccion = seleccionarCambiosA6(estado);
-  const avance = calcularAvance(estado, seleccion.cambios);
+  const avance = calcularAvance(estado);
 
   /* ---------- Detección de navegadores que ignoran window.print() ---------- */
   const imprimioRef = useRef(false);
@@ -137,10 +136,6 @@ export function ReporteView() {
     {
       grupo: "Actividad 6",
       items: [
-        {
-          texto: `Justificaste 3 cambios importantes (${Math.min(avance.justificados, 3)}/3)`,
-          listo: avance.cambios >= 3 && avance.justificados >= 3,
-        },
         { texto: "Pregunta 1: más fácil y más difícil de encontrar", listo: avance.facilDificil },
         { texto: "Pregunta 2: qué mejorarías", listo: avance.mejoras },
       ],
@@ -204,7 +199,7 @@ export function ReporteView() {
 
       <div className="mt-12 grid gap-14">
         <SeccionActividad4 validar={validar} />
-        <SeccionActividad6 validar={validar} seleccion={seleccion} />
+        <SeccionActividad6 validar={validar} />
 
         {/* ---------- Lista de verificación ---------- */}
         <section aria-labelledby="titulo-check" className="rounded-2xl bg-paper p-5 sm:p-7">
