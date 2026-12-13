@@ -1,0 +1,89 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * Estilos base de Perfil Seguro.
+ * PixelGram usa tema oscuro de alto contraste; "Mi reporte" rompe el estilo
+ * a propósito (documento blanco) y define sus propios colores.
+ */
+@layer base {
+  html {
+    font-size: 100%;
+    -webkit-text-size-adjust: 100%;
+    /* Evita que barras fijas tapen el elemento con foco al desplazarse */
+    scroll-padding-top: 4rem;
+    scroll-padding-bottom: 5rem;
+  }
+
+  body {
+    @apply bg-noche-marco font-sans text-fg antialiased;
+    min-height: 100vh;
+    min-height: 100dvh;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply tracking-tight;
+  }
+
+  /* Foco visible: anillo cian con halo negro (se ve sobre fondos claros y oscuros) */
+  :focus-visible {
+    outline: 3px solid #22d3ee;
+    outline-offset: 2px;
+    box-shadow: 0 0 0 2px #000;
+    border-radius: 6px;
+  }
+
+  ::selection {
+    background: #22d3ee;
+    color: #000;
+  }
+}
+
+@layer components {
+  /* Alto de pantalla completa con respaldo para navegadores sin dvh (iOS 15) */
+  .alto-pantalla {
+    height: 100vh;
+    height: 100dvh;
+  }
+
+  /* Contenedor con scroll interno sin barra visible (feed, chats) */
+  .sin-barra {
+    scrollbar-width: none;
+  }
+  .sin-barra::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* ---------- Documento escolar (Mi reporte) ---------- */
+  .card {
+    @apply rounded-2xl border border-paper-line bg-paper-card shadow-card;
+  }
+
+  .btn-primary {
+    @apply inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl bg-pixel-600 px-5 py-3 text-base font-bold text-white transition hover:bg-pixel-700 active:scale-[.98] disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .btn-secondary {
+    @apply inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl border-2 border-pixel-200 bg-white px-5 py-3 text-base font-bold text-pixel-700 transition hover:border-pixel-400 hover:bg-pixel-50 active:scale-[.98];
+  }
+
+  /* Enlace "Saltar al contenido": oculto hasta recibir foco */
+  .sr-only-focusable:not(:focus):not(:focus-within) {
+    @apply sr-only;
+  }
+}
+
+/* Todas las animaciones respetan a quien prefiere menos movimiento */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

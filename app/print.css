@@ -1,0 +1,215 @@
+/*
+ * Hoja de estilos de impresión (@media print) para "Descargar mi reporte".
+ *
+ * AppShell envuelve TODA la interfaz de pantalla en print:hidden y monta una
+ * sola vez <ReporteImpresion /> (components/reporte/ReporteImpresion.tsx),
+ * un documento limpio con clases "ri-*". Aquí:
+ *   1) Página carta, fondo blanco (el body de la app es oscuro), texto negro,
+ *      tamaños en puntos.
+ *   2) Se ocultan diálogos y elementos marcados como .no-print.
+ *   3) Estilos del documento impreso (tabla con bordes, renglones en blanco).
+ */
+
+@page {
+  size: letter;
+  margin: 14mm;
+}
+
+@media print {
+  /* ---------- 1) Base ---------- */
+  html {
+    font-size: 11pt !important;
+  }
+
+  /* La app usa fondo negro / gris oscuro: en papel siempre blanco */
+  html,
+  body {
+    background: #fff !important;
+    color: #000 !important;
+    min-height: 0 !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    box-shadow: none !important;
+    text-shadow: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+
+  /* ---------- 2) Nada interactivo en papel ---------- */
+  .no-print,
+  dialog {
+    display: none !important;
+  }
+
+  /* ---------- 3) Documento impreso ---------- */
+  .reporte-impreso {
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+    font-size: 10.5pt;
+    line-height: 1.35;
+    color: #000;
+    background: #fff;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .reporte-impreso p {
+    margin: 0;
+  }
+
+  .ri-encabezado {
+    border-bottom: 2pt solid #000;
+    padding-bottom: 6pt;
+    margin-bottom: 10pt;
+  }
+
+  .ri-titulo {
+    font-size: 16pt;
+    font-weight: 800;
+    margin: 0 0 6pt;
+  }
+
+  .ri-datos {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11pt;
+  }
+
+  .ri-datos th {
+    text-align: left;
+    font-weight: 700;
+    white-space: nowrap;
+    padding: 2pt 6pt 2pt 0;
+    width: 1%;
+  }
+
+  .ri-datos td {
+    padding: 2pt 14pt 2pt 0;
+    border-bottom: 0.75pt solid #888;
+  }
+
+  .ri-seccion {
+    margin-top: 12pt;
+  }
+
+  .ri-h2 {
+    font-size: 13pt;
+    font-weight: 800;
+    margin: 0 0 6pt;
+    padding: 3pt 6pt;
+    background: #efeaff;
+    border-left: 3pt solid #5f2ad9;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  .ri-h3 {
+    font-size: 11pt;
+    font-weight: 700;
+    margin: 8pt 0 3pt;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  /* Tabla de la Actividad 4 */
+  .ri-tabla {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+  }
+
+  .ri-tabla th,
+  .ri-tabla td {
+    border: 0.75pt solid #000;
+    padding: 4pt 5pt;
+    vertical-align: top;
+    text-align: left;
+    overflow-wrap: anywhere;
+  }
+
+  .ri-tabla thead th {
+    background: #e6e6e6;
+    font-weight: 800;
+    font-size: 10pt;
+  }
+
+  .ri-tabla tbody th {
+    font-weight: 700;
+  }
+
+  .ri-tabla thead {
+    display: table-header-group; /* repite encabezados si la tabla cruza de página */
+  }
+
+  .ri-tabla tr,
+  .ri-bloque {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .ri-auto {
+    font-weight: 700;
+    margin-bottom: 2pt !important;
+  }
+
+  .ri-etiqueta {
+    font-size: 9.5pt;
+    font-style: italic;
+    color: #333;
+  }
+
+  .ri-respuesta {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  /* Renglones en blanco para escribir a mano */
+  .ri-renglon {
+    display: block;
+    height: 16pt;
+    border-bottom: 0.75pt solid #777;
+  }
+
+  /* Actividad 6 */
+  .ri-cambios {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .ri-cambios > li {
+    border: 0.75pt solid #000;
+    padding: 5pt 6pt;
+    margin-bottom: 5pt;
+  }
+
+  .ri-bloque + .ri-bloque {
+    margin-top: 2pt;
+  }
+
+  .ri-cambio-nombre {
+    font-weight: 800;
+  }
+
+  .ri-puntos {
+    font-weight: 600;
+  }
+
+  .ri-antes-ahora {
+    font-size: 10pt;
+    margin-bottom: 2pt !important;
+  }
+
+  .ri-pie {
+    margin-top: 14pt;
+    padding-top: 4pt;
+    border-top: 0.75pt solid #888;
+    font-size: 9pt;
+    color: #444;
+    text-align: center;
+  }
+}
